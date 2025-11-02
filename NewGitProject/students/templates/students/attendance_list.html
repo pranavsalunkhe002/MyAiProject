@@ -1,0 +1,42 @@
+{% extends 'students/base.html' %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>Attendance</h2>
+    <a href="{% url 'attendance_add' %}" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>Mark Attendance</a>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.student.name }}</td>
+            <td>{{ attendance.date|date:"d M Y" }}</td>
+            <td>
+                {% if attendance.status == "Present" %}
+                    <span class="badge bg-success">{{ attendance.status }}</span>
+                {% elif attendance.status == "Absent" %}
+                    <span class="badge bg-danger">{{ attendance.status }}</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">{{ attendance.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'attendance_edit' attendance.id %}" class="btn btn-sm btn-warning"><i class="fa-solid fa-pen-to-square"></i></a>
+                <a href="{% url 'attendance_delete' attendance.id %}" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center">No attendance records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
